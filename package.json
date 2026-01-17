@@ -1,0 +1,13 @@
+{
+  "name": "garbled-guess-game",
+  "version": "1.0.0",
+  "description": "乱码猜物小游戏",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": ["game", "html", "javascript"],
+  "author": "",
+  "license": "MIT"
+}

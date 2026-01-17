@@ -1,0 +1,72 @@
+{
+  "startButton": {
+    "text": "开始游戏",
+    "position": {
+        "type": "relative",
+        "x": "0px",
+        "y": "0",
+        "marginTop": "0"
+      },
+    "style": {
+      "padding": "20px 40px",
+      "fontSize": "32px",
+      "fontWeight": "bold",
+      "color": "white",
+      "background": "linear-gradient(135deg, #4a90e2, #357abd)",
+      "borderRadius": "20px",
+      "boxShadow": "0 8px 25px rgba(0,0,0,0.3)",
+      "transition": "all 0.3s ease"
+    }
+  },
+  "difficultyScreen": {
+    "background": {
+      "image": "bg.png",
+      "size": "cover",
+      "position": "center",
+      "repeat": "no-repeat"
+    }
+  },
+  "startScreen": {
+    "background": {
+      "image": "title.jpeg",
+      "size": "cover",
+      "position": "center",
+      "repeat": "no-repeat"
+    },
+    "elements": {
+      "title": {
+        "type": "image",
+        "src": "标题-removebg-preview.png",
+        "alt": "真棒！察言观色训练营",
+        "size": {
+          "width": "750px",
+          "height": "auto",
+          "maxWidth": "100%"
+        },
+        "position": {
+          "type": "relative",
+          "x": "0px",
+          "y": "0px",
+          "marginBottom": "0px"
+        },
+        "animation": {
+          "name": "float",
+          "duration": "2s",
+          "timingFunction": "ease-in-out",
+          "iterationCount": "infinite"
+        }
+      },
+      "startButton": {
+        "text": "开始游戏",
+        "padding": "20px 40px",
+        "fontSize": "32px",
+        "fontWeight": "bold",
+        "color": "white",
+        "background": "linear-gradient(135deg, #4a90e2, #357abd)",
+        "borderRadius": "20px",
+        "boxShadow": "0 8px 25px rgba(0,0,0,0.3)",
+        "transition": "all 0.3s ease"
+      }
+    }
+  }
+}
