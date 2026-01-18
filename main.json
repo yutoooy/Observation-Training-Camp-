@@ -2,7 +2,7 @@
   "startButton": {
     "text": "开始游戏",
     "position": {
-        "type": "relative",
+        "type": "absolute",
         "x": "0px",
         "y": "0",
         "marginTop": "0"
