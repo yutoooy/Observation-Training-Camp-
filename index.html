@@ -59,6 +59,7 @@
             flex-direction: column;
             padding: 20px;
             gap: 20px;
+            position: relative; /* 为猫爪的绝对定位提供参考 */
         }
 
         /* 答题进程UI样式 */
@@ -68,6 +69,8 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 20px;
+            position: relative;
+            z-index: 1100;
         }
 
         .progress-dot {
@@ -99,6 +102,18 @@
             margin-top: 50px;
         }
 
+        /* 新手教学关物品容器样式 */
+        .tutorial-items {
+            gap: 30px; /* 增加间距10px，从20px到30px */
+            margin-top: 250px; /* 往下移动250px */
+        }
+
+        /* 普通和困难关卡物品容器样式 */
+        .normal-hard-items {
+            margin-top: 300px; /* 往下移动200px，从100px到300px */
+            gap: 5px; /* 缩小行距，从15px到5px */
+        }
+
         .character {
             width: 200px;
             height: 200px;
@@ -106,14 +121,37 @@
             position: relative;
         }
 
+        .character-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(4.55) translateY(20px);
+            transform-origin: center center;
+        }
+
+        /* 障碍物样式 */
+        .obstacle {
+            position: absolute;
+            font-size: 240px;
+            cursor: pointer;
+            z-index: 1200;
+            user-select: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .obstacle:hover {
+            opacity: 0.7;
+        }
+
+
         .character svg {
             width: 100%;
             height: 100%;
         }
 
-        .character-face {
-            fill: #ffdbac;
-        }
 
         .character-eye {
             fill: #000;
@@ -121,8 +159,8 @@
         }
 
         .character-mouth {
-            fill: none;
-            stroke: #000;
+            fill: #F09577;
+            stroke: #F09577;
             stroke-width: 3;
             transition: d 2s ease;
         }
@@ -231,6 +269,7 @@
             font-size: 24px;
             font-weight: bold;
             color: #333;
+            z-index: 1100;
         }
 
         .game-info {
@@ -241,6 +280,7 @@
             font-weight: bold;
             color: #333;
             text-align: right;
+            z-index: 1100;
         }
 
         .timer-container {
@@ -253,6 +293,7 @@
             border-radius: 15px;
             overflow: hidden;
             border: 2px solid #333;
+            z-index: 1100;
         }
 
         .timer-bar {
@@ -401,10 +442,10 @@
 
         /* 游戏界面背景图 */
         #gameScreen {
-            background-image: url('bg_all.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background-image: url('bg_room_01.png'), url('bg_all.png');
+            background-size: cover, cover;
+            background-position: calc(50% + 120px) center, center center;
+            background-repeat: no-repeat, no-repeat;
         }
 
         /* 开始界面样式 */
@@ -427,14 +468,6 @@
             animation: float 2s ease-in-out infinite;
         }
         
-        /* 开始按钮 */
-        .start-btn {
-            position: absolute;
-            left: calc(50% - 250px);
-            top: calc(65% + 80px);
-            transform: translate(-50%, -50%);
-        }
-
         @keyframes float {
             0%, 100% {
                 transform: translateY(0px);
@@ -444,13 +477,20 @@
             }
         }
 
-        /* 开始按钮样式 */
-        .start-btn {
+        /* 视频按钮样式 */
+        .video-btn {
             --bezier: cubic-bezier(0.22, 0.61, 0.36, 1);
             --edge-light: hsla(0, 0%, 50%, 0.8);
             --text-light: rgba(255, 255, 255, 0.4);
-            --back-color: 210, 50%;
-            
+            --back-color: 220, 50%;
+            --scale-factor: 1; /* 默认缩放因子 */
+
+            /* 定位 */
+            position: absolute;
+            left: 50%;
+            top: calc(65% + 80px);
+            transform: translateX(-50%) translateX(-200px) scale(var(--scale-factor)); /* 左移200px */
+
             cursor: pointer;
             padding: 20px 40px;
             border-radius: 0.5em;
@@ -459,12 +499,12 @@
             display: flex;
             align-items: center;
             gap: 0.5em;
-            
+
             font-size: 32px;
             letter-spacing: 0.05em;
             line-height: 1;
             font-weight: bold;
-            
+
             background: linear-gradient(
                 140deg,
                 hsla(var(--back-color), 50%, 1) min(2em, 20%),
@@ -473,31 +513,25 @@
             color: hsla(0, 0%, 90%);
             border: 0;
             box-shadow: inset 0.4px 1px 4px var(--edge-light);
-            
+
             transition: all 0.1s var(--bezier);
-            transform-origin: center;
         }
-        
-        /* 闪电图标 */
-        .start-btn svg {
-            width: 32px;
-            height: 32px;
-            transform-origin: center;
-        }
-        
-        /* 悬停效果 */
-        .start-btn:hover {
+
+        /* 视频按钮悬停效果 */
+        .video-btn:hover {
             --edge-light: hsla(0, 0%, 50%, 1);
+            --scale-factor: 1.1;
             text-shadow: 0px 0px 10px var(--text-light);
             box-shadow: inset 0.4px 1px 4px var(--edge-light),
                 2px 4px 8px hsla(0, 0%, 0%, 0.295);
-            transform: scale(1.1);
+            transform: translateX(-50%) translateX(-200px) scale(var(--scale-factor));
         }
-        
-        /* 点击效果 */
-        .start-btn:active {
+
+        /* 视频按钮点击效果 */
+        .video-btn:active {
             --text-light: rgba(255, 255, 255, 1);
-            
+            --scale-factor: 0.95;
+
             background: linear-gradient(
                 140deg,
                 hsla(var(--back-color), 50%, 1) min(2em, 20%),
@@ -508,7 +542,79 @@
             text-shadow: 0px 0px 20px var(--text-light);
             color: hsla(0, 0%, 100%, 1);
             letter-spacing: 0.1em;
-            transform: scale(1);
+            transform: translateX(-50%) translateX(-200px) scale(var(--scale-factor));
+        }
+
+        /* 开始按钮样式 */
+        .start-btn {
+            --bezier: cubic-bezier(0.22, 0.61, 0.36, 1);
+            --edge-light: hsla(0, 0%, 50%, 0.8);
+            --text-light: rgba(255, 255, 255, 0.4);
+            --back-color: 210, 50%;
+            --scale-factor: 1; /* 默认缩放因子 */
+
+            /* 定位 */
+            position: absolute;
+            left: 50%;
+            top: calc(65% + 80px);
+            transform: translateX(-50%) translateX(200px) scale(var(--scale-factor)); /* 右移200px */
+
+            cursor: pointer;
+            padding: 20px 40px;
+            border-radius: 0.5em;
+            min-height: 2.4em;
+            min-width: 3em;
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+
+            font-size: 32px;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            font-weight: bold;
+
+            background: linear-gradient(
+                140deg,
+                hsla(var(--back-color), 50%, 1) min(2em, 20%),
+                hsla(var(--back-color), 50%, 0.6) min(8em, 100%)
+            );
+            color: hsla(0, 0%, 90%);
+            border: 0;
+            box-shadow: inset 0.4px 1px 4px var(--edge-light);
+
+            transition: all 0.1s var(--bezier);
+        }
+
+        /* 闪电图标 */
+        .start-btn svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* 悬停效果 */
+        .start-btn:hover {
+            --edge-light: hsla(0, 0%, 50%, 1);
+            --scale-factor: 1.1; /* 悬停时放大到1.1倍 */
+            text-shadow: 0px 0px 10px var(--text-light);
+            box-shadow: inset 0.4px 1px 4px var(--edge-light),
+                2px 4px 8px hsla(0, 0%, 0%, 0.295);
+        }
+
+        /* 点击效果 */
+        .start-btn:active {
+            --text-light: rgba(255, 255, 255, 1);
+            --scale-factor: 0.95; /* 点击时缩小到0.95倍 */
+
+            background: linear-gradient(
+                140deg,
+                hsla(var(--back-color), 50%, 1) min(2em, 20%),
+                hsla(var(--back-color), 50%, 0.6) min(8em, 100%)
+            );
+            box-shadow: inset 0.4px 1px 8px var(--edge-light),
+                0px 0px 8px hsla(var(--back-color), 50%, 0.6);
+            text-shadow: 0px 0px 20px var(--text-light);
+            color: hsla(0, 0%, 100%, 1);
+            letter-spacing: 0.1em;
         }
 
         /* 难度选择界面样式 */
@@ -593,6 +699,171 @@
         .back-btn:active {
             transform: scale(0.98);
         }
+
+        /* 更多按钮样式 */
+        .more-btn {
+            padding: 15px 40px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFD700;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .more-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #FFA500, #FFD700);
+        }
+
+        .more-btn:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* 更多页面样式 */
+        .more-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('more.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .more-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FFD700;
+            animation: textBounce 2s infinite;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        @keyframes textBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            40% {
+                transform: translateY(-10px) scale(1.05);
+            }
+            60% {
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        .more-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            font-size: 24px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .more-close:hover {
+            background: rgba(0,0,0,0.9);
+            transform: scale(1.05);
+        }
+
+        /* 视频模态框样式 */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .video-modal video {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            font-size: 30px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 3001;
+        }
+
+        .video-close:hover {
+            background: rgba(0,0,0,0.9);
+            transform: scale(1.05);
+        }
+
+        /* 弹窗中的更多按钮样式 */
+        .more-btn-modal {
+            padding: 12px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 2px solid #FFD700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .more-btn-modal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #FFA500, #FFD700);
+        }
+
+        .more-btn-modal:active {
+            transform: scale(0.98);
+        }
         
         /* 暂停按钮样式 */
         .pause-btn {
@@ -608,47 +879,27 @@
             border-radius: 15px;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            z-index: 1000;
+            z-index: 1100;
         }
-        
-        /* 暂停弹窗样式 */
-        .pause-modal {
+
+        /* 猫爪样式 */
+        .cat-hand {
             position: absolute;
-            top: 0;
-            left: 0;
+            width: 144px; /* 120px * 1.2 = 再放大1.2倍 */
+            height: 108px; /* 90px * 1.2 = 再放大1.2倍 */
+            top: calc(100% - 465px); /* 再往上移动25px */
+            left: calc(50% + 70px); /* 再往右移动10px */
+            transform: translateX(-50%) rotate(-90deg); /* 默认-90度 */
+            transform-origin: 18px center; /* 15px * 1.2 = 旋转原点相应放大 */
+            transition: transform 0.1s ease-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .cat-hand img {
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-        }
-        
-        .pause-modal-content {
-            background-color: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        
-        .pause-modal-content p {
-            font-size: 32px;
-            color: #333;
-            margin-bottom: 30px;
-        }
-        
-        .resume-btn {
-            padding: 15px 30px;
-            font-size: 24px;
-            font-weight: bold;
-            color: white;
-            background: linear-gradient(135deg, #4a90e2, #357abd);
-            border: none;
-            border-radius: 15px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            object-fit: contain;
         }
     </style>
 </head>
@@ -661,7 +912,13 @@
                     <div class="floating-title">
                         <img src="标题-removebg-preview.png" alt="真棒！察言观色训练营" style="width: 750px; height: auto; max-width: 100%;">
                     </div>
-                    <button class="start-btn" onclick="showDifficultyScreen()">
+                    <button class="video-btn" onclick="showVideoModal()" id="videoButton">
+                        <svg viewBox="0 0 16 16" class="bi bi-play-circle-fill" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z"/>
+                        </svg>
+                        宣传视频
+                    </button>
+                    <button class="start-btn" onclick="showDifficultyScreen()" id="startButton">
                         <svg viewBox="0 0 16 16" class="bi bi-lightning-charge-fill" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
                             <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z"></path>
                         </svg>
@@ -682,8 +939,9 @@
                         <button class="difficulty-btn" id="tutorialBtn" onclick="startGame('tutorial')">新手教学</button>
                         <button class="difficulty-btn locked" id="easyBtn" onclick="startGame('easy')">简单</button>
                         <button class="difficulty-btn locked" id="normalBtn" onclick="startGame('normal')">普通</button>
-                        <button class="difficulty-btn locked" id="hardBtn" onclick="startGame('hard')">困难</button>
+                        <button class="difficulty-btn locked" id="survivalBtn" onclick="startGame('survival')">生存</button>
                     </div>
+                    <button class="more-btn" id="moreBtn" onclick="showMoreScreen()" style="display: none;">更多</button>
                     <button class="back-btn" onclick="showStartScreen()">返回</button>
                 </div>
             </div>
@@ -697,14 +955,6 @@
             <!-- 暂停按钮 -->
             <button id="pauseBtn" class="pause-btn">暂停</button>
             
-            <!-- 暂停弹窗 -->
-            <div id="pauseModal" class="pause-modal" style="display: none;">
-                <div class="pause-modal-content">
-                    <p>累坏咪了，歇一会🐟︎</p>
-                    <button id="resumeBtn" class="resume-btn">继续</button>
-                </div>
-            </div>
-            
             <div class="left-panel">
                 <div class="score">得分: <span id="score">0</span></div>
                 <div class="game-info">
@@ -714,25 +964,40 @@
                 <div class="timer-container">
                     <div class="timer-bar" id="timerBar"></div>
                 </div>
-<!-- 角色表情绘制区域（使用完整SVG表情） -->
-<div class="character" id="character">
-  <svg id="emotionSvg" viewBox="0 0 67.73 58.39" style="width: 100%; height: 100%;">
-    <!-- 默认加载“普通”表情 -->
-    <defs>
-      <style>.cls-1{fill:#301c1c;stroke-width:0px}.cls-2{stroke:#26140e;fill:none;stroke-linecap:round;stroke-miterlimit:10}.cls-3{stroke:#f09577;stroke-width:4px;fill:none;stroke-linecap:round;stroke-miterlimit:10}</style>
-    </defs>
-    <rect class="cls-1" x="5.11" y="9.83" width="12.3" height="12.3" rx="6.15" ry="6.15"/>
-    <rect class="cls-1" x="50.45" y="9.83" width="12.3" height="12.3" rx="6.15" ry="6.15"/>
-    <path class="cls-2" d="M47.1,1.47c.67-.21,4.89-1.46,10.91-.76,5.46.63,8.54,2.43,9.17,2.81"/>
-    <path class="cls-2" d="M.5,3.09c.63-.29,4.62-2.05,10.67-2.32,5.49-.24,8.8.92,9.48,1.17"/>
-    <path class="cls-3" d="M49.35,42.05c-.92.55-6.72,3.93-15.62,4.2-8.08.24-13.02-2.25-14.03-2.79"/>
-  </svg>
-</div>
+                <div class="character" id="character">
+                    <!-- SVG表情（用于其他难度） -->
+                    <svg viewBox="0 0 200 200" transform="scale(1.5) translate(5, 0)" id="characterSvg">
+                        <!-- 左眼 -->
+                        <ellipse class="character-eye" id="leftEye" cx="80" cy="80" rx="10" ry="10"/>
+                        <!-- 右眼 -->
+                        <ellipse class="character-eye" id="rightEye" cx="120" cy="80" rx="10" ry="10"/>
+                        <!-- 嘴巴 - 使用path实现形状补间 -->
+                        <path class="character-mouth" id="mouth" d="M 70 130 Q 100 150 130 130"/>
+                        <!-- 眼泪 -->
+                        <ellipse class="character-tear" id="leftTear" cx="75" cy="100" rx="4" ry="8"/>
+                        <ellipse class="character-tear" id="rightTear" cx="125" cy="100" rx="4" ry="8"/>
+                    </svg>
+
+                    <!-- 视频表情（用于普通难度） -->
+                    <video id="dogHappyVideo" class="character-video" loop muted style="display: none;">
+                        <source src="dog_happy.mp4" type="video/mp4">
+                    </video>
+                    <video id="dogNormalVideo" class="character-video" loop muted style="display: none;">
+                        <source src="dog_normal.mp4" type="video/mp4">
+                    </video>
+                    <video id="dogUnhappyVideo" class="character-video" loop muted style="display: none;">
+                        <source src="dog_unhappy.mp4" type="video/mp4">
+                    </video>
+                </div>
                 <div class="speech-bubble" id="speechBubble">...</div>
             </div>
             <div class="right-panel">
                 <!-- 答题进程UI -->
                 <div class="progress-container" id="progressContainer"></div>
+                <!-- 猫爪 -->
+                <div class="cat-hand" id="catHand">
+                    <img src="cat_hand_01.png" alt="猫爪">
+                </div>
                 <!-- 物品容器 -->
                 <div class="items-container" id="itemsContainer"></div>
             </div>
@@ -746,12 +1011,18 @@
     <div class="game-over-modal" id="gameOverModal">
         <div class="modal-content">
             <div id="modalMessage">我的猫咪难道真的是大笨猫？</div>
-            <button class="modal-btn" onclick="restartLevel()">不可能！</button>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <button class="modal-btn" onclick="restartLevel()">不可能！</button>
+                <button class="modal-btn" onclick="backToDifficultyScreen()" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">返回</button>
+            </div>
         </div>
     </div>
     
     <!-- 背景音乐 -->
     <audio id="bgm" src="bgm_CatFunk_01.mp3" loop preload="auto"></audio>
+
+    <!-- 正确音效 -->
+    <audio id="correctSound" src="zhenbang.mp3" preload="auto"></audio>
     
     <!-- 新手教学弹窗 -->
     <div id="tutorialModal" class="game-over-modal">
@@ -760,6 +1031,56 @@
             <div style="font-size: 24px; margin-bottom: 30px;">把小爪爪悬停在两个物品上观察人的变化揣测铲屎官心意吧！</div>
             <button class="modal-btn" onclick="closeTutorialModal()">好的</button>
         </div>
+    </div>
+
+    <!-- 简单难度弹窗 -->
+    <div id="easyModal" class="game-over-modal">
+        <div class="modal-content">
+            <div style="font-size: 24px; margin-bottom: 30px;">连续答对会触发combo，可以获得主人额外的耐心，答错则会扣除耐心。耐心耗尽之前挣到更多小鱼干吧</div>
+            <button class="modal-btn" onclick="closeEasyModal()">好的</button>
+        </div>
+    </div>
+
+    <!-- 普通难度弹窗 -->
+    <div id="normalModal" class="game-over-modal">
+        <div class="modal-content">
+            <div style="font-size: 24px; margin-bottom: 30px;">为什么边牧也能来教我？<br>难道边牧有本咪聪明吗？</div>
+            <button class="modal-btn" onclick="closeNormalModal()">好的</button>
+        </div>
+    </div>
+
+    <!-- 生存模式弹窗 -->
+    <div id="survivalModal" class="game-over-modal">
+        <div class="modal-content">
+            <div style="font-size: 24px; margin-bottom: 30px;">怎么给咪的反应时间这么少？？人坏。生存模式的总时间只有5s，玩家只能通过combo来尽量争取更多时间。还有会随机出现障碍物（羽毛球或者羽毛等）遮住主人的脸影响判断，需要用鼠标点击才能消失。这个关卡没有轮次，时间耗完为止。</div>
+            <button class="modal-btn" onclick="closeSurvivalModal()">好的</button>
+        </div>
+    </div>
+
+    <!-- 暂停弹窗 -->
+    <div id="pauseModal" class="game-over-modal">
+        <div class="modal-content">
+            <div style="font-size: 32px; margin-bottom: 30px;">累坏咪了，休息一下🐟</div>
+            <button class="modal-btn" onclick="resumeGame()">继续游戏</button>
+        </div>
+    </div>
+
+    <!-- 更多页面 -->
+    <div id="moreScreen" class="more-screen" style="display: none;">
+        <button class="more-close" onclick="hideMoreScreen()">×</button>
+        <div class="more-text">
+            感谢游玩<br>
+            更多角色和场景敬请期待！
+        </div>
+    </div>
+
+    <!-- 视频播放模态框 -->
+    <div id="videoModal" class="video-modal" style="display: none;">
+        <button class="video-close" onclick="hideVideoModal()">×</button>
+        <video id="gameVideo" controls>
+            <source src="movi.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。
+        </video>
     </div>
 
     <script>
@@ -800,7 +1121,8 @@
             try {
                 const response = await fetch('main.json');
                 const config = await response.json();
-                
+
+
                 // 应用标题界面背景配置
                 const startScreen = document.querySelector('#startScreen');
                 if (startScreen && config.startScreen && config.startScreen.background) {
@@ -868,7 +1190,8 @@
                 const startButton = document.querySelector('#startScreen .start-btn');
                 if (startButton && config.startButton) {
                     const buttonConfig = config.startButton;
-                    
+
+
                     // 应用位置配置
                     if (buttonConfig.position) {
                         startButton.style.position = buttonConfig.position.type || 'relative';
@@ -883,18 +1206,19 @@
                             startButton.style.marginTop = buttonConfig.position.marginTop;
                         }
                     }
-                    
+
                     // 应用样式配置
                     if (buttonConfig.style) {
                         Object.keys(buttonConfig.style).forEach(styleKey => {
                             startButton.style[styleKey] = buttonConfig.style[styleKey];
                         });
                     }
-                    
+
                     // 应用文本配置
                     if (buttonConfig.text) {
                         startButton.textContent = buttonConfig.text;
                     }
+
                 }
             } catch (error) {
                 console.error('加载配置文件失败:', error);
@@ -907,6 +1231,22 @@
         
         // 加载配置
         loadConfig();
+
+        // 预加载视频
+        preloadVideos();
+
+        // 添加按钮悬停调试
+        const startButton = document.getElementById('startButton');
+        if (startButton) {
+
+            startButton.addEventListener('mouseenter', () => {
+                // 按钮悬停调试逻辑（如果需要可以添加）
+            });
+
+            startButton.addEventListener('mouseleave', () => {
+                // 按钮离开调试逻辑（如果需要可以添加）
+            });
+        }
         
         // 背景音乐控制
         const bgm = document.getElementById('bgm');
@@ -936,22 +1276,69 @@
         let correctCount = 0;
         let totalRounds = 10;
         let timeLeft = 50;
+        let maxTime = 50; // 当前难度的最大时间
         let timerInterval = null;
         let gameActive = true;
         let comboCount = 0; // combo计数器
         let currentDifficulty = 'tutorial'; // 当前难度
         let isPaused = false; // 暂停状态
-        let pausedTimeLeft = 0; // 暂停时的剩余时间
+
+        // 生存模式障碍物系统
+        let obstacleInterval = null;
+        let obstacles = [];
+        let survivalStartTime = 0;
+        let survivalElapsedTime = 0;
         
         // 物品和乱码字符
         const items = ['🍎', '🍌', '🍊', '🍇', '🍓', '🥝', '🍑', '🍉', '🥭', '🍒', '🍐', '🍋'];
         const garbledChars = ['￥', '%', '#', '@', '!', '&', '*', '$', '^', '~', '`', '?', '>', '<', '|', '+', '=', '-', '_', '(', ')', '[', ']', '{', '}'];
 
+        // 猫爪鼠标跟随功能
+        let mouseMoveHandler = null;
+
+        function initCatHandMouseFollow() {
+            const catHand = document.getElementById('catHand');
+            if (!catHand) return;
+
+            // 添加鼠标移动事件监听器
+            mouseMoveHandler = (e) => {
+                const rect = catHand.getBoundingClientRect();
+                const catHandCenterX = rect.left + 18; // 左侧边缘中心点x坐标（旋转原点放大1.8倍）
+                const catHandCenterY = rect.top + rect.height / 2; // 中心点y坐标
+
+                // 计算鼠标位置与猫爪中心点的角度
+                const deltaX = e.clientX - catHandCenterX;
+                const deltaY = e.clientY - catHandCenterY;
+                let angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
+
+                // 限制摆动角度在15度到150度之间
+                angle = Math.max(15, Math.min(150, angle));
+
+                // 应用旋转（图片原本指向正右方，所以需要调整角度）
+                catHand.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+            };
+
+            document.addEventListener('mousemove', mouseMoveHandler);
+        }
+
+        function removeCatHandMouseFollow() {
+            if (mouseMoveHandler) {
+                document.removeEventListener('mousemove', mouseMoveHandler);
+                mouseMoveHandler = null;
+            }
+
+            // 重置猫爪到默认位置（-90度）
+            const catHand = document.getElementById('catHand');
+            if (catHand) {
+                catHand.style.transform = `translateX(-50%) rotate(-90deg)`;
+            }
+        }
+
         // 表情路径定义（形状补间动画）
         const mouthPaths = {
-            normal: 'M 70 130 Q 100 150 130 130',
-            happy: 'M 60 120 Q 100 100 140 120',
-            sad: 'M 70 140 Q 100 160 130 140'
+            normal: 'M100,135c-4.6,0-7.9-1.1-9.4-2.0C89.7,131.8,89.3,130.7,90,129.7c.6-.8,1.8-1.2,2.7-.7,1.1.6,5.2,2.3,10.6,2.1,6.1-.3,10.6-3.0,12.1-4.0.9-.6,2.1-.3,2.7.5.6.9.3,2.0-.5,2.6-1.4.9-6.6,3.4-14.6,3.8-.4,0-.7,0-1.1,0Z',
+            happy: 'M100,128c-4.6,0-7.9-1.1-9.4-2.0C89.7,124.8,89.3,123.7,90,122.7c.6-.8,1.8-1.2,2.7-.7,1.1.6,5.2,2.3,10.6,2.1,6.1-.3,10.6-3.0,12.1-4.0.9-.6,2.1-.3,2.7.5.6.9.3,2.0-.5,2.6-1.4.9-6.6,3.4-14.6,3.8-.4,0-.7,0-1.1,0Z',
+            sad: 'M100,142c-4.6,0-7.9-1.1-9.4-2.0C89.7,138.8,89.3,137.7,90,136.7c.6-.8,1.8-1.2,2.7-.7,1.1.6,5.2,2.3,10.6,2.1,6.1-.3,10.6-3.0,12.1-4.0.9-.6,2.1-.3,2.7.5.6.9.3,2.0-.5,2.6-1.4.9-6.6,3.4-14.6,3.8-.4,0-.7,0-1.1,0Z'
         };
 
         const eyePositions = {
@@ -962,10 +1349,10 @@
 
         // 难度配置
         const difficultyConfig = {
-            tutorial: { name: '新手教学', rounds: 5, time: 60, items: 2, locked: false },
+            tutorial: { name: '新手教学', rounds: 2, time: 60, items: 2, locked: false },
             easy: { name: '简单', rounds: 10, time: 50, items: 3, locked: true },
-            normal: { name: '普通', rounds: 15, time: 40, items: 4, locked: true },
-            hard: { name: '困难', rounds: 20, time: 30, items: 5, locked: true }
+            normal: { name: '普通', rounds: 10, time: 40, items: 4, locked: true },
+            survival: { name: '生存', rounds: -1, time: 8, items: 4, locked: true }
         };
 
         // 初始化游戏，检查解锁状态
@@ -975,48 +1362,11 @@
             
             // 更新难度按钮状态
             updateDifficultyButtons(unlockedDifficulties);
-            
-            // 添加暂停按钮点击事件
-            const pauseBtn = document.getElementById('pauseBtn');
-            if (pauseBtn) {
-                pauseBtn.addEventListener('click', togglePause);
-            }
-            
-            // 添加继续按钮点击事件
-            const resumeBtn = document.getElementById('resumeBtn');
-            if (resumeBtn) {
-                resumeBtn.addEventListener('click', togglePause);
-            }
-        }
-        
-        // 暂停/恢复游戏功能
-        function togglePause() {
-            const pauseBtn = document.getElementById('pauseBtn');
-            const pauseModal = document.getElementById('pauseModal');
-            
-            if (isPaused) {
-                // 恢复游戏
-                isPaused = false;
-                timeLeft = pausedTimeLeft;
-                pauseBtn.textContent = '暂停';
-                pauseModal.style.display = 'none';
-                startTimer();
-            } else {
-                // 暂停游戏
-                isPaused = true;
-                pausedTimeLeft = timeLeft;
-                pauseBtn.textContent = '继续';
-                pauseModal.style.display = 'flex';
-                if (timerInterval) {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                }
-            }
         }
 
         // 更新难度按钮状态
         function updateDifficultyButtons(unlocked) {
-            const difficultyOrder = ['tutorial', 'easy', 'normal', 'hard'];
+            const difficultyOrder = ['tutorial', 'easy', 'normal', 'survival'];
             
             difficultyOrder.forEach(diff => {
                 const btn = document.getElementById(`${diff}Btn`);
@@ -1041,14 +1391,61 @@
             document.getElementById('startScreen').style.display = 'none';
             document.getElementById('difficultyScreen').style.display = 'flex';
             document.getElementById('gameScreen').style.display = 'none';
-            
+
             // 检查解锁状态并更新按钮
             const unlocked = JSON.parse(localStorage.getItem('unlockedDifficulties') || JSON.stringify(['tutorial']));
             updateDifficultyButtons(unlocked);
+
+            // 检查是否应该显示更多按钮
+            checkMoreButtonVisibility();
         }
 
         // 新手教学弹窗控制
         let tutorialStarted = false;
+
+        // 暂停功能
+        function pauseGame() {
+            if (!gameActive || isPaused) return;
+
+            isPaused = true;
+
+            // 暂停计时器
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            // 暂停障碍物系统
+            if (obstacleInterval) {
+                clearInterval(obstacleInterval);
+                obstacleInterval = null;
+            }
+
+            // 显示暂停弹窗
+            const pauseModal = document.getElementById('pauseModal');
+            pauseModal.classList.add('show');
+        }
+
+        function resumeGame() {
+            if (!isPaused) return;
+
+            isPaused = false;
+
+            // 隐藏暂停弹窗
+            const pauseModal = document.getElementById('pauseModal');
+            pauseModal.classList.remove('show');
+
+            // 重新启动计时器
+            startTimer();
+
+            // 重新启动障碍物系统（如果在生存模式）
+            if (currentDifficulty === 'survival' && !obstacleInterval) {
+                obstacleInterval = setInterval(() => {
+                    if (!gameActive || isPaused) return;
+                    createObstacle();
+                }, Math.random() * 3000 + 3000);
+            }
+        }
         
         // 显示新手教学弹窗
         function showTutorialModal() {
@@ -1065,9 +1462,210 @@
             startTimer();
             createGame();
         }
-        
+
+        // 显示简单难度弹窗
+        function showEasyModal() {
+            const modal = document.getElementById('easyModal');
+            modal.classList.add('show');
+            // 暂停游戏开始，直到用户点击"好的"按钮
+        }
+
+        // 关闭简单难度弹窗并开始游戏
+        function closeEasyModal() {
+            const modal = document.getElementById('easyModal');
+            modal.classList.remove('show');
+            // 开始游戏
+            startTimer();
+            createGame();
+        }
+
+        // 显示普通难度弹窗
+        function showNormalModal() {
+            console.log('[DEBUG] showNormalModal called');
+            const modal = document.getElementById('normalModal');
+            console.log('[DEBUG] normalModal element:', modal);
+            modal.classList.add('show');
+            // 暂停游戏开始，直到用户点击"好的"按钮
+        }
+
+        // 关闭普通难度弹窗并开始游戏
+        function closeNormalModal() {
+            const modal = document.getElementById('normalModal');
+            modal.classList.remove('show');
+            // 开始游戏
+            startTimer();
+            createGame();
+        }
+
+        // 显示生存模式弹窗
+        function showSurvivalModal() {
+            const modal = document.getElementById('survivalModal');
+            modal.classList.add('show');
+            // 暂停游戏开始，直到用户点击"好的"按钮
+        }
+
+        // 关闭生存模式弹窗并开始游戏
+        function closeSurvivalModal() {
+            const modal = document.getElementById('survivalModal');
+            modal.classList.remove('show');
+            // 开始游戏
+            startTimer();
+            createGame();
+            // 初始化障碍物系统
+            initObstacleSystem();
+        }
+
+        // 初始化障碍物系统
+        function initObstacleSystem() {
+            if (currentDifficulty !== 'survival') return;
+
+            survivalStartTime = Date.now();
+
+            // 每3-6秒随机生成障碍物
+            obstacleInterval = setInterval(() => {
+                if (!gameActive || isPaused) return;
+
+                createObstacle();
+            }, Math.random() * 3000 + 3000); // 3-6秒
+        }
+
+        // 创建障碍物
+        function createObstacle() {
+            const character = document.getElementById('character');
+            const rect = character.getBoundingClientRect();
+
+            const obstacleEmojis = ['🏓', '🪶', '🦜', '🍂', '🦋'];
+            const emoji = obstacleEmojis[Math.floor(Math.random() * obstacleEmojis.length)];
+
+            const obstacle = document.createElement('div');
+            obstacle.className = 'obstacle';
+            obstacle.textContent = emoji;
+            obstacle.style.left = rect.left + Math.random() * (rect.width - 60) + 'px';
+            obstacle.style.top = rect.top + Math.random() * (rect.height - 60) + 'px';
+
+            obstacle.addEventListener('click', () => {
+                obstacle.remove();
+                obstacles = obstacles.filter(obs => obs !== obstacle);
+            });
+
+            document.body.appendChild(obstacle);
+            obstacles.push(obstacle);
+
+            // 5秒后自动消失
+            setTimeout(() => {
+                if (obstacle.parentNode) {
+                    obstacle.remove();
+                    obstacles = obstacles.filter(obs => obs !== obstacle);
+                }
+            }, 5000);
+        }
+
+        // 清理障碍物系统
+        function clearObstacleSystem() {
+            if (obstacleInterval) {
+                clearInterval(obstacleInterval);
+                obstacleInterval = null;
+            }
+
+            obstacles.forEach(obstacle => {
+                if (obstacle.parentNode) {
+                    obstacle.remove();
+                }
+            });
+            obstacles = [];
+        }
+
+        // 显示更多页面
+        function showMoreScreen() {
+            const moreScreen = document.getElementById('moreScreen');
+            moreScreen.style.display = 'flex';
+        }
+
+        // 隐藏更多页面
+        function hideMoreScreen() {
+            const moreScreen = document.getElementById('moreScreen');
+            moreScreen.style.display = 'none';
+        }
+
+        // 检查是否应该显示更多按钮
+        function checkMoreButtonVisibility() {
+            const hasPlayedSurvival = localStorage.getItem('hasPlayedSurvival') === 'true';
+            const moreBtn = document.getElementById('moreBtn');
+
+            if (hasPlayedSurvival) {
+                moreBtn.style.display = 'block';
+            } else {
+                moreBtn.style.display = 'none';
+            }
+        }
+
+        // 显示视频模态框
+        function showVideoModal() {
+            const videoModal = document.getElementById('videoModal');
+            const video = document.getElementById('gameVideo');
+
+            videoModal.style.display = 'flex';
+
+            // 播放视频
+            video.play().catch(error => {
+                console.log('视频播放失败:', error);
+            });
+        }
+
+        // 隐藏视频模态框
+        function hideVideoModal() {
+            const videoModal = document.getElementById('videoModal');
+            const video = document.getElementById('gameVideo');
+
+            videoModal.style.display = 'none';
+
+            // 暂停并重置视频
+            video.pause();
+            video.currentTime = 0;
+        }
+
+        // 预加载视频函数
+        function preloadVideos() {
+            // 创建视频元素进行预加载
+            const videos = ['dog_happy.mp4', 'dog_normal.mp4', 'dog_unhappy.mp4'];
+
+            videos.forEach(videoSrc => {
+                const video = document.createElement('video');
+                video.src = videoSrc;
+                video.preload = 'auto';
+                video.muted = true; // 预加载时静音
+                video.style.display = 'none';
+                document.body.appendChild(video);
+
+                // 监听加载完成
+                video.addEventListener('loadeddata', () => {
+                    console.log(`视频 ${videoSrc} 预加载完成`);
+                    // 加载完成后移除临时元素
+                    document.body.removeChild(video);
+                });
+
+                // 开始加载
+                video.load();
+            });
+        }
+
         // 开始游戏
         function startGame(difficulty) {
+            // 确保所有模态框都被关闭（只关闭显示中的）
+            const allModals = ['tutorialModal', 'easyModal', 'normalModal', 'survivalModal', 'pauseModal', 'videoModal'];
+            allModals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal && modal.classList.contains('show')) {
+                    modal.classList.remove('show');
+                }
+            });
+
+            // 单独处理moreScreen（不是模态框）
+            const moreScreen = document.getElementById('moreScreen');
+            if (moreScreen && moreScreen.style.display !== 'none') {
+                moreScreen.style.display = 'none';
+            }
+
             // 检查难度是否已解锁
             const unlocked = JSON.parse(localStorage.getItem('unlockedDifficulties') || JSON.stringify(['tutorial']));
             if (!unlocked.includes(difficulty)) {
@@ -1077,10 +1675,20 @@
             // 设置当前难度
             currentDifficulty = difficulty;
             const config = difficultyConfig[difficulty];
-            
+
+            // 记录玩家玩过生存模式
+            if (difficulty === 'survival') {
+                localStorage.setItem('hasPlayedSurvival', 'true');
+            }
+
             // 更新游戏参数
             totalRounds = config.rounds;
             timeLeft = config.time;
+            maxTime = config.time; // 设置当前难度的最大时间
+
+            // #region agent log
+            console.log('[DEBUG] Game parameters set', {totalRounds, timeLeft, maxTime, currentDifficulty});
+            // #endregion
             
             // 重置游戏状态
             score = 0;
@@ -1088,6 +1696,7 @@
             correctCount = 0;
             comboCount = 0;
             gameActive = true;
+            isPaused = false; // 重置暂停状态
             tutorialStarted = false;
             
             // 更新UI
@@ -1102,10 +1711,22 @@
             document.getElementById('startScreen').style.display = 'none';
             document.getElementById('difficultyScreen').style.display = 'none';
             document.getElementById('gameScreen').style.display = 'flex';
+
+            // 初始化猫爪鼠标跟随功能
+            initCatHandMouseFollow();
             
             // 如果是新手教学，显示弹窗
             if (difficulty === 'tutorial') {
                 showTutorialModal();
+            } else if (difficulty === 'easy') {
+                // 简单难度显示介绍弹窗
+                showEasyModal();
+            } else if (difficulty === 'normal') {
+                // 普通难度显示介绍弹窗
+                showNormalModal();
+            } else if (difficulty === 'survival') {
+                // 生存模式显示介绍弹窗
+                showSurvivalModal();
             } else {
                 // 其他难度直接开始游戏
                 startTimer();
@@ -1145,10 +1766,21 @@
 
         function createGame() {
             if (!gameActive) return;
-            
+
             const itemsContainer = document.getElementById('itemsContainer');
             itemsContainer.innerHTML = '';
-            
+
+            // 为不同难度添加特殊样式
+            if (currentDifficulty === 'tutorial') {
+                itemsContainer.classList.add('tutorial-items');
+                itemsContainer.classList.remove('normal-hard-items');
+            } else if (currentDifficulty === 'normal' || currentDifficulty === 'survival') {
+                itemsContainer.classList.add('normal-hard-items');
+                itemsContainer.classList.remove('tutorial-items');
+            } else {
+                itemsContainer.classList.remove('tutorial-items', 'normal-hard-items');
+            }
+
             // 如果是第一轮，初始化答题进程UI
             if (currentRound === 1) {
                 initProgressUI();
@@ -1223,85 +1855,163 @@
             changeCharacterExpression('normal');
         }
 
-        // === 替换为新的表情切换逻辑 === 
-        function changeCharacterExpression(expression) { 
-            const svg = document.getElementById('emotionSvg'); 
-            if (!svg) return; 
+        function changeCharacterExpression(expression) {
+            const character = document.getElementById('character');
+            const characterSvg = document.getElementById('characterSvg');
+            const mouth = document.getElementById('mouth');
+            const leftEye = document.getElementById('leftEye');
+            const rightEye = document.getElementById('rightEye');
+            const leftTear = document.getElementById('leftTear');
+            const rightTear = document.getElementById('rightTear');
 
-            // 根据 expression 设置不同表情的 SVG 内容 
-            let content = ''; 
-            let viewBox = '0 0 67.73 58.39'; // 默认使用最大尺寸 
+            // 获取视频元素
+            const dogHappyVideo = document.getElementById('dogHappyVideo');
+            const dogNormalVideo = document.getElementById('dogNormalVideo');
+            const dogUnhappyVideo = document.getElementById('dogUnhappyVideo');
 
-            switch (expression) { 
-                case 'happy': 
-                    // 高兴表情（选对） 
-                    content = ` 
-                        <defs><style>.cls-1{fill:#f09577;stroke:#f09577;stroke-width:4px;stroke-linecap:round;stroke-miterlimit:10}.cls-2{stroke:#26140e;fill:none;stroke-linecap:round;stroke-miterlimit:10}.cls-3{fill:#301c1c;stroke-width:0px}</style></defs> 
-                        <rect class="cls-3" x="5.18" y="12.61" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <rect class="cls-3" x="50.51" y="12.61" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <path class="cls-2" d="M47.22,3.5c.69-.54,5.07-3.84,11.06-2.8,5.44.94,8.37,4.78,8.96,5.59"/> 
-                        <path class="cls-2" d="M.5,5.08C1.1,4.43,4.91.5,10.99.59c5.52.08,9.01,3.42,9.72,4.13"/> 
-                        <path class="cls-1" d="M49.58,46.78c-.84,1.43-6.19,10.2-15.18,9.58-8.15-.56-13.54-8.45-14.64-10.12"/> 
-                    `; 
-                    viewBox = '0 0 67.73 58.39'; 
-                    break; 
+            // 检查是否为普通难度
+            if (currentDifficulty === 'normal') {
+                // 隐藏SVG，显示视频
+                characterSvg.style.display = 'none';
 
-                case 'sad': 
-                    // 难过表情（选错） 
-                    content = ` 
-                        <defs><style>.cls-1{fill:#301c1c;stroke-width:0px}.cls-2{stroke:#26140e;fill:none;stroke-linecap:round;stroke-miterlimit:10}.cls-3{stroke:#f09577;stroke-width:4px;fill:none;stroke-linecap:round;stroke-miterlimit:10}</style></defs> 
-                        <rect class="cls-1" x="5.18" y="10.84" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <rect class="cls-1" x="50.51" y="10.84" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <path class="cls-2" d="M46.07.6c.69-.54,5.16,1.17,11.15,2.21,5.44.94,9.42.9,10.01,1.71"/> 
-                        <path class="cls-2" d="M.5,3.31c.6-.64,4.98-2.13,11.06-2.04,5.52.08,8.43-1.26,9.15-.55"/> 
-                        <path class="cls-3" d="M49.33,41.97c-.96.06-7.01.43-15.87,1.19-8.05.69-12.74,1.21-13.69,1.31"/> 
-                    `; 
-                    viewBox = '0 0 67.73 46.47'; 
-                    break; 
+                // 停止所有视频
+                dogHappyVideo.pause();
+                dogNormalVideo.pause();
+                dogUnhappyVideo.pause();
 
-                case 'normal': 
-                default: 
-                    // 普通表情（默认/悬停） 
-                    content = ` 
-                        <defs><style>.cls-1{fill:#301c1c;stroke-width:0px}.cls-2{stroke:#26140e;fill:none;stroke-linecap:round;stroke-miterlimit:10}.cls-3{stroke:#f09577;stroke-width:4px;fill:none;stroke-linecap:round;stroke-miterlimit:10}</style></defs> 
-                        <rect class="cls-1" x="5.11" y="9.83" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <rect class="cls-1" x="50.45" y="9.83" width="12.3" height="12.3" rx="6.15" ry="6.15"/> 
-                        <path class="cls-2" d="M47.1,1.47c.67-.21,4.89-1.46,10.91-.76,5.46.63,8.54,2.43,9.17,2.81"/> 
-                        <path class="cls-2" d="M.5,3.09c.63-.29,4.62-2.05,10.67-2.32,5.49-.24,8.8.92,9.48,1.17"/> 
-                        <path class="cls-3" d="M49.35,42.05c-.92.55-6.72,3.93-15.62,4.2-8.08.24-13.02-2.25-14.03-2.79"/> 
-                    `; 
-                    viewBox = '0 0 67.67 48.26'; 
-                    break; 
-            } 
+                // 根据表情显示对应的视频（添加0.5秒延迟）
+                setTimeout(() => {
+                    // 隐藏所有视频
+                    dogHappyVideo.style.display = 'none';
+                    dogNormalVideo.style.display = 'none';
+                    dogUnhappyVideo.style.display = 'none';
 
-            // 更新 SVG 内容和 viewBox 
-            svg.innerHTML = content.trim(); 
-            svg.setAttribute('viewBox', viewBox); 
+                    // 根据表情显示对应的视频
+                    let currentVideo;
+                    if (expression === 'happy') {
+                        currentVideo = dogHappyVideo;
+                    } else if (expression === 'sad') {
+                        currentVideo = dogUnhappyVideo;
+                    } else {
+                        currentVideo = dogNormalVideo;
+                    }
+
+                    // 显示并播放当前视频
+                    currentVideo.style.display = 'block';
+                    currentVideo.play().catch(error => {
+                        console.log('视频播放失败:', error);
+                    });
+                }, 500); // 0.5秒延迟
+            } else {
+                // 其他难度使用SVG动画
+                characterSvg.style.display = 'block';
+
+                // 隐藏所有视频
+                dogHappyVideo.style.display = 'none';
+                dogNormalVideo.style.display = 'none';
+                dogUnhappyVideo.style.display = 'none';
+
+                // 停止所有视频
+                dogHappyVideo.pause();
+                dogNormalVideo.pause();
+                dogUnhappyVideo.pause();
+
+                // 移除所有表情类
+                character.classList.remove('happy', 'sad', 'normal');
+                character.classList.add(expression);
+
+                // 形状补间动画 - 嘴巴路径
+                mouth.setAttribute('d', mouthPaths[expression]);
+
+                // 眼睛位置和大小补间
+                const eyePos = eyePositions[expression];
+                leftEye.setAttribute('cx', eyePos.left.cx);
+                leftEye.setAttribute('cy', eyePos.left.cy);
+                leftEye.setAttribute('rx', eyePos.left.rx);
+                leftEye.setAttribute('ry', eyePos.left.ry);
+
+                rightEye.setAttribute('cx', eyePos.right.cx);
+                rightEye.setAttribute('cy', eyePos.right.cy);
+                rightEye.setAttribute('rx', eyePos.right.rx);
+                rightEye.setAttribute('ry', eyePos.right.ry);
+
+                // 眼泪显示
+                if (expression === 'sad') {
+                    leftTear.style.opacity = '1';
+                    rightTear.style.opacity = '1';
+                } else {
+                    leftTear.style.opacity = '0';
+                    rightTear.style.opacity = '0';
+                }
+            }
         }
 
         function startTimer() {
-            timeLeft = 50;
+            // #region agent log
+            console.log('[DEBUG] startTimer called', {isPaused, timerIntervalExists: !!timerInterval, timeLeft, maxTime, currentDifficulty});
+            // #endregion
+
+            // 如果游戏暂停，不启动计时器，但要更新显示
+
+            // 总是更新显示，无论是否暂停
             updateTimerDisplay();
-            
+
+            if (isPaused) return;
+
+            // 如果已经有计时器在运行，不要重复启动
             if (timerInterval) {
-                clearInterval(timerInterval);
+                return;
             }
-            
+
+            // #region agent log
+            console.log('[DEBUG] Setting up timer interval', {timeLeft, maxTime});
+            // #endregion
+
             timerInterval = setInterval(() => {
+                // #region agent log
+                console.log('[DEBUG] Timer tick', {timeLeft, maxTime, isPaused});
+                // #endregion
+
+                // 如果游戏暂停，停止计时器
+                if (isPaused) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    return;
+                }
+
                 timeLeft -= 0.1;
                 updateTimerDisplay();
-                
+
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
+                    timerInterval = null;
                     endGame();
                 }
             }, 100);
         }
 
         function updateTimerDisplay() {
+            // #region agent log
+            console.log('[DEBUG] Updating timer display', {timeLeft, maxTime, currentDifficulty});
+            // #endregion
+
             const timerBar = document.getElementById('timerBar');
-            const percentage = Math.max(0, (timeLeft / 50) * 100);
+
+            // #region agent log
+            console.log('[DEBUG] Timer bar element check', {timerBar: !!timerBar, timerBarElement: timerBar});
+            // #endregion
+
+            const percentage = Math.max(0, (timeLeft / maxTime) * 100);
+
+            // #region agent log
+            console.log('[DEBUG] Calculated percentage', {percentage, timeLeft, maxTime});
+            // #endregion
+
             timerBar.style.width = percentage + '%';
+
+            // #region agent log
+            console.log('[DEBUG] Timer bar width set', {width: timerBar.style.width, percentage});
+            // #endregion
         }
 
         function playErrorSound() {
@@ -1328,28 +2038,41 @@
         function playBingoSound() {
             // 使用Web Audio API生成bingo音效
             const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            
+
             // 创建多个音调形成和声效果
             const frequencies = [523.25, 659.25, 783.99]; // C5, E5, G5 (C大调和弦)
-            
+
             frequencies.forEach((freq, index) => {
                 const oscillator = audioContext.createOscillator();
                 const gainNode = audioContext.createGain();
-                
+
                 oscillator.connect(gainNode);
                 gainNode.connect(audioContext.destination);
-                
+
                 oscillator.frequency.value = freq;
                 oscillator.type = 'sine';
-                
+
                 const startTime = audioContext.currentTime + index * 0.05;
                 gainNode.gain.setValueAtTime(0, startTime);
                 gainNode.gain.linearRampToValueAtTime(0.2, startTime + 0.1);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
-                
+
                 oscillator.start(startTime);
                 oscillator.stop(startTime + 0.5);
             });
+        }
+
+        function playCorrectSound() {
+            // 播放zhenbang.mp3音效
+            const correctSound = document.getElementById('correctSound');
+            if (correctSound) {
+                // 重置音频到开头，确保每次都能播放
+                correctSound.currentTime = 0;
+                correctSound.volume = 0.7; // 设置音量为70%
+                correctSound.play().catch(error => {
+                    console.log('正确音效播放失败:', error);
+                });
+            }
         }
 
         function showComboPopup() {
@@ -1481,21 +2204,61 @@
                 comboCount++; // 增加combo计数
                 document.getElementById('score').textContent = score;
                 updateRoundDisplay();
-                
+
                 // 更新答题进程UI
                 updateProgressUI(currentRound, true);
-                
-                // Combo机制：连续答对2次后，从第3次开始每连续答对一次，倒计时增加1秒
-                // 注意：增加时间不会影响总轮次，继续遵从答完一题少一题直到答完或倒计时结束
-                if (comboCount >= 3) {
-                    timeLeft = Math.min(50, timeLeft + 1); // 增加1秒，但不超过初始时间50秒
+
+                // 播放正确音效（每次选对都播放）
+                playCorrectSound();
+
+                // Combo机制
+                if (currentDifficulty === 'survival') {
+                    // 生存模式：每次答对增加1秒
+                    const oldTimeLeft = timeLeft;
+                    const oldMaxTime = maxTime;
+                    timeLeft += 1;
+                    maxTime = Math.max(maxTime, timeLeft);
+
+                        // #region agent log
+                        console.log('[DEBUG] Survival mode basic reward', {oldTimeLeft, newTimeLeft: timeLeft, oldMaxTime, newMaxTime: maxTime});
+                        // #endregion
+
                     updateTimerDisplay();
-                    // 显示combo弹出特效
-                    showComboPopup();
-                    // 播放bingo音效
-                    playBingoSound();
+
+                    // 连续答对达到3次及以上时，额外随机增加1-3秒
+                    if (comboCount >= 3) {
+                        const extraTime = Math.floor(Math.random() * 3) + 1; // 1-3秒随机
+                        timeLeft += extraTime;
+                        maxTime = Math.max(maxTime, timeLeft);
+
+                        // #region agent log
+                        console.log('[DEBUG] Survival mode extra reward', {extraTime, newTimeLeft: timeLeft, newMaxTime: maxTime, comboCount});
+                        // #endregion
+
+                        updateTimerDisplay();
+                        // 显示combo弹出特效
+                        showComboPopup();
+                        // 播放bingo音效
+                        playBingoSound();
+                    }
+                } else {
+                    // 其他模式：连续答对3次后，每连续答对一次增加1秒
+                    if (comboCount >= 3) {
+                        const oldTimeLeft = timeLeft;
+                        timeLeft = Math.min(maxTime, timeLeft + 1);
+
+                        // #region agent log
+                        console.log('[DEBUG] Other mode combo reward', {oldTimeLeft, newTimeLeft: timeLeft, maxTime, comboCount});
+                        // #endregion
+
+                        updateTimerDisplay();
+                        // 显示combo弹出特效
+                        showComboPopup();
+                        // 播放bingo音效
+                        playBingoSound();
+                    }
                 }
-                
+
                 // 触发烟花特效
                 launchFireworks();
             } else {
@@ -1507,7 +2270,7 @@
                 
                 // Combo断掉，重置combo计数
                 comboCount = 0;
-                
+
                 // 减少5秒时间
                 timeLeft = Math.max(0, timeLeft - 5);
                 updateTimerDisplay();
@@ -1534,7 +2297,10 @@
                 // 重新激活游戏
                 gameActive = true;
                 
-                if (currentRound >= totalRounds) {
+                if (currentDifficulty === 'survival') {
+                    // 生存模式没有轮次限制，继续游戏
+                    createGame();
+                } else if (currentRound >= totalRounds) {
                     endGame();
                 } else {
                     currentRound++;
@@ -1548,17 +2314,45 @@
             if (timerInterval) {
                 clearInterval(timerInterval);
             }
-            
+
+            // 清理障碍物系统
+            clearObstacleSystem();
+
+            // 移除猫爪鼠标跟随功能
+            removeCatHandMouseFollow();
+
+            // 生存模式特殊处理
+            if (currentDifficulty === 'survival') {
+                survivalElapsedTime = (Date.now() - survivalStartTime) / 1000; // 转换为秒
+
+                // 显示生存模式结束弹窗
+                const survivalEndModal = document.createElement('div');
+                survivalEndModal.className = 'game-over-modal show';
+                const hasPlayedSurvival = localStorage.getItem('hasPlayedSurvival') === 'true';
+                const moreButtonHtml = hasPlayedSurvival ? '<button class="more-btn-modal" onclick="this.parentElement.parentElement.remove(); showMoreScreen();">更多</button>' : '';
+                survivalEndModal.innerHTML = `
+                    <div class="modal-content">
+                        <div>咪坚持了${survivalElapsedTime.toFixed(1)}秒</div>
+                        <div style="font-size: 24px; margin-top: 10px;">得分：${score}</div>
+                        <button class="modal-btn" onclick="this.parentElement.parentElement.remove(); showDifficultyScreen();">选择难度</button>
+                        <button class="modal-btn" style="margin-top: 10px;" onclick="this.parentElement.parentElement.remove(); restartLevel();">继续挑战</button>
+                        ${moreButtonHtml}
+                    </div>
+                `;
+                document.body.appendChild(survivalEndModal);
+                return;
+            }
+
             // 计算正确率：答对次数 / 总轮次
             const accuracy = (correctCount / totalRounds) * 100;
-            
-            // 检查是否通关（正确率>80%）
-            const isPassed = accuracy > 80;
+
+            // 检查是否通关（正确率>70%）
+            const isPassed = accuracy > 70;
             
             // 如果通关，尝试解锁下一个难度
             if (isPassed) {
                 // 难度顺序
-                const difficultyOrder = ['tutorial', 'easy', 'normal', 'hard'];
+                const difficultyOrder = ['tutorial', 'easy', 'normal', 'survival'];
                 const currentIndex = difficultyOrder.indexOf(currentDifficulty);
                 
                 // 如果不是最后一个难度，解锁下一个
@@ -1577,9 +2371,10 @@
                 setTimeout(() => {
                     const successModal = document.createElement('div');
                     successModal.className = 'game-over-modal show';
+                    const successText = currentDifficulty === 'tutorial' ? '咪已经完全理解了！（大概' : '🎉 我的猫最聪明！';
                     successModal.innerHTML = `
                         <div class="modal-content">
-                            <div>🎉 我的猫最聪明！</div>
+                            <div>${successText}</div>                                                   
                             <div style="font-size: 24px; margin-top: 10px;">正确率：${accuracy.toFixed(1)}%</div>
                             <button class="modal-btn" onclick="this.parentElement.parentElement.remove(); showDifficultyScreen();">选择难度</button>
                             <button class="modal-btn" style="margin-top: 10px;" onclick="this.parentElement.parentElement.remove(); restartLevel();">继续挑战</button>
@@ -1599,20 +2394,36 @@
         function restartLevel() {
             // 重置游戏状态，但保持当前难度
             gameActive = true;
+            isPaused = false; // 重置暂停状态
             score = 0;
             currentRound = 1;
             correctCount = 0;
             comboCount = 0; // 重置combo计数
-            
+
             // 根据当前难度重置时间
             timeLeft = difficultyConfig[currentDifficulty].time;
-            
+
             document.getElementById('score').textContent = score;
             document.getElementById('gameOverModal').classList.remove('show');
             updateRoundDisplay();
             changeCharacterExpression('normal');
             startTimer();
             createGame();
+        }
+
+        function backToDifficultyScreen() {
+            // 隐藏游戏结束弹窗
+            document.getElementById('gameOverModal').classList.remove('show');
+
+            // 停止当前游戏
+            gameActive = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            // 跳转到难度选择界面
+            showDifficultyScreen();
         }
 
         // 小鱼干掉落特效
@@ -1694,6 +2505,12 @@
 
         // 初始化游戏
         initGame();
+
+        // 暂停按钮事件监听器
+        const pauseBtn = document.getElementById('pauseBtn');
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', pauseGame);
+        }
     </script>
 </body>
 </html>

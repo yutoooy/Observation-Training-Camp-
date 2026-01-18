@@ -55,17 +55,6 @@
           "timingFunction": "ease-in-out",
           "iterationCount": "infinite"
         }
-      },
-      "startButton": {
-        "text": "开始游戏",
-        "padding": "20px 40px",
-        "fontSize": "32px",
-        "fontWeight": "bold",
-        "color": "white",
-        "background": "linear-gradient(135deg, #4a90e2, #357abd)",
-        "borderRadius": "20px",
-        "boxShadow": "0 8px 25px rgba(0,0,0,0.3)",
-        "transition": "all 0.3s ease"
       }
     }
   }
